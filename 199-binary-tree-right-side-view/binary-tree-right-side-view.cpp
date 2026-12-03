@@ -21,9 +21,9 @@ public:
             for (int i = 1; i <= size; i++) {
                 TreeNode* node = q.front();
                 q.pop();
-                if(i==(size)) rightsideview.push_back(node->val);
                 if (node->left != NULL) q.push(node->left);
                 if (node->right != NULL) q.push(node->right);
+                if(i==(size)) rightsideview.push_back(node->val);
                 
             }
         }
