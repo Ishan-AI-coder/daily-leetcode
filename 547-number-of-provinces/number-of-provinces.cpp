@@ -20,6 +20,22 @@ public:
             }
         }
     }
+
+    void bfs(int node,vector<int> &vis,vector<vector<int>> &adj){
+        vis[node]=1;
+        queue<int> Q;
+        Q.push(node);
+        while(!Q.empty()){
+            int it=Q.front();
+            Q.pop();
+            for(int neighbour:adj[it]){
+                if(vis[neighbour]==0){
+                    vis[neighbour]=1;
+                    Q.push(neighbour);
+                }
+            }
+        }
+    }
     int findCircleNum(vector<vector<int>>& isConnected) {
         int row_size=isConnected.size();
         int col_size=isConnected[0].size();
@@ -30,7 +46,7 @@ public:
         for(int i=0;i<row_size;i++){
             if(vis[i]==0){
                 cnt+=1;
-                dfs(i,vis,adj);
+                bfs(i,vis,adj);
             }
         }
         return cnt;
