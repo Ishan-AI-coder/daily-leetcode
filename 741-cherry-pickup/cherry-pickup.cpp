@@ -4,7 +4,7 @@ public:
               vector<vector<int>>& grid,
               vector<vector<vector<vector<int>>>>& dp) {
 
-        // Invalid positions
+        // Out of bounds
         if(r1 >= n || c1 >= n || r2 >= n || c2 >= n)
             return -1e8;
 
@@ -12,27 +12,28 @@ public:
         if(grid[r1][c1] == -1 || grid[r2][c2] == -1)
             return -1e8;
 
-        // Both have reached destination
+        // Both robots reached destination
         if(r1 == n-1 && c1 == n-1 &&
            r2 == n-1 && c2 == n-1)
             return grid[n-1][n-1];
 
+        // Memoization
         if(dp[r1][c1][r2][c2] != -1)
             return dp[r1][c1][r2][c2];
 
-        // Collect current cherries
+        // Current cherries
         int gain = grid[r1][c1];
 
         if(r1 != r2 || c1 != c2)
             gain += grid[r2][c2];
 
-        // Four transitions
-        int a = solve(r1+1,c1,r2+1,c2,n,grid,dp);
-        int b = solve(r1+1,c1,r2,c2+1,n,grid,dp);
-        int c = solve(r1,c1+1,r2+1,c2,n,grid,dp);
-        int d = solve(r1,c1+1,r2,c2+1,n,grid,dp);
+        // Four possible combinations
+        int p1 = solve(r1+1, c1, r2+1, c2, n, grid, dp);
+        int p2 = solve(r1+1, c1, r2, c2+1, n, grid, dp);
+        int p3 = solve(r1, c1+1, r2+1, c2, n, grid, dp);
+        int p4 = solve(r1, c1+1, r2, c2+1, n, grid, dp);
 
-        int best = max({a,b,c,d});
+        int best = max({p1, p2, p3, p4});
 
         return dp[r1][c1][r2][c2] = gain + best;
     }
@@ -43,11 +44,11 @@ public:
         vector<vector<vector<vector<int>>>> dp(
             n, vector<vector<vector<int>>>(
                 n, vector<vector<int>>(
-                    n, vector<int>(n,-1)
+                    n, vector<int>(n, -1)
                 )
             )
         );
 
-        return max(0, solve(0,0,0,0,n,grid,dp));
+        return max(0, solve(0, 0, 0, 0, n, grid, dp));
     }
 };
