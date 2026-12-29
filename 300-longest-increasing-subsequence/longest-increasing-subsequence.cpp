@@ -2,27 +2,16 @@ class Solution {
 public:
     int lengthOfLIS(vector<int>& nums) {
         int n=nums.size();
-        vector<int> curr(n+1,0);
-        vector<int> next(n+1,0);
-        // Since we cannot use the index -1 in the place of the previous we are using an offset of 1 in 
-        // the second index of the dp table
-        for(int ind=n;ind>=0;ind--){
-            for(int prevInd=-1;prevInd<ind;prevInd++){
-                if(ind==nums.size()){
-                    curr[prevInd+1]= 0;
-                    continue;
-                }
-                int take=INT_MIN;
-                if(prevInd==-1 || nums[prevInd]<nums[ind] ){
-                    take=1+next[ind+1];
-                }
-                int not_take=next[prevInd+1];
-
-                    curr[prevInd+1]=max(take,not_take);
-                }
-                next=curr;
+        vector<int> ans;
+        for(int i=0;i<n;i++){
+            if(ans.empty()|| ans.back()<nums[i]){
+                ans.push_back(nums[i]);
+            }
+            else{
+                int pos=lower_bound(ans.begin(),ans.end(),nums[i])-ans.begin();
+                ans[pos]=nums[i];
+            }
         }
-
-        return curr[-1+1];
+        return ans.size();
     }
 };
