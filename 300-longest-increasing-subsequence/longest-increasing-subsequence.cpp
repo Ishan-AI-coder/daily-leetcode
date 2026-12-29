@@ -2,16 +2,15 @@ class Solution {
 public:
     int lengthOfLIS(vector<int>& nums) {
         int n=nums.size();
-        vector<int> ans;
+        vector<int> LIS(n,1);
+        int max_length=0;
         for(int i=0;i<n;i++){
-            if(ans.empty()|| ans.back()<nums[i]){
-                ans.push_back(nums[i]);
+            for(int prev=0;prev<i;prev++){
+                if(nums[prev]<nums[i]) LIS[i]=max(LIS[prev]+1,LIS[i]);
             }
-            else{
-                int pos=lower_bound(ans.begin(),ans.end(),nums[i])-ans.begin();
-                ans[pos]=nums[i];
-            }
+            max_length=max(max_length,LIS[i]);
         }
-        return ans.size();
+            
+        return max_length;
     }
 };
