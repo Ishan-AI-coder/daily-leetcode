@@ -1,7 +1,7 @@
 class Solution {
 public:
     int firstMissingPositive(vector<int>& nums) {
-        map<int,int> mpp;
+        unordered_map<int,int> mpp;
         for(int i:nums){
             mpp[i]=1;
         }
