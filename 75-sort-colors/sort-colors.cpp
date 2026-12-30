@@ -17,5 +17,6 @@ public:
         for(int i=0;i<cnt2;i++){
             nums[i+cnt1+cnt0]=2;
         }
+
     }
 };
